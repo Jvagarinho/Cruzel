@@ -50,11 +50,7 @@ Cruzel/
 │   ├── Vendas Exemplo 2025.xlsx
 │   └── Vendas Exemplo 2026.xlsx
 ├── logo.png
-├── dados-exemplo/
-│   ├── Clientes Exemplo.xlsx
-│   ├── Vendas Exemplo 2024.xlsx
-│   ├── Vendas Exemplo 2025.xlsx
-│   └── Vendas Exemplo 2026.xlsx
+
 ```
 
 ## Como usar
