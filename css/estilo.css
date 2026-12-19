@@ -1,0 +1,341 @@
+/* =================================================================
+   estilo.css — Aparência da aplicação Cruzel
+   Paleta: azul institucional + verde para sucesso, âmbar para avisos
+   ================================================================= */
+
+:root {
+  --azul: #1f4e79;
+  --azul-claro: #2e75b6;
+  --fundo: #f4f6f9;
+  --cartao: #ffffff;
+  --borda: #d9e0e8;
+  --texto: #24303f;
+  --texto-suave: #6b7a8c;
+  --verde: #1e7a46;
+  --verde-fundo: #e6f5ec;
+  --ambar: #9a6a00;
+  --ambar-fundo: #fdf3dd;
+  --vermelho: #b3261e;
+  --vermelho-fundo: #fdeceb;
+  --raio: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------- cabeçalho */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--azul);
+  color: #fff;
+  padding: 14px 24px;
+}
+/* O logo.png já traz o cartão branco com cantos arredondados — por isso
+   aqui só se define o TAMANHO. Nunca lhe ponhamos fundo ou moldura. */
+.topo__marca {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.topo__logo { height: 66px; width: auto; display: block; }
+/* Se o logo.png faltar, aparece o nome em texto no seu lugar. */
+.topo__nome { font-size: 27px; font-weight: 700; letter-spacing: .5px; }
+
+.topo__subtitulo {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  opacity: .92;
+  max-width: 430px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255,255,255,.32);
+}
+.topo__badge {
+  margin-left: auto;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.35);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Ecrãs estreitos: o logo e o selo ficam numa linha, a descrição por baixo. */
+@media (max-width: 900px) {
+  .topo { flex-wrap: wrap; gap: 12px 16px; padding: 12px 16px; }
+  .topo__subtitulo {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------------------------------------------------- conteúdo */
+.conteudo {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(16,32,54,.06);
+}
+.cartao h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  background: var(--azul-claro);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------- ficheiros */
+.linha-ficheiros { display: flex; gap: 18px; flex-wrap: wrap; }
+.caixa-ficheiro {
+  flex: 1 1 320px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  background: #fbfcfe;
+}
+.caixa-ficheiro h3 { margin: 0 0 10px; font-size: 15px; color: var(--azul); }
+.caixa-ficheiro__estado { margin: 10px 0 0; font-size: 14px; color: var(--texto-suave); }
+.caixa-ficheiro__estado.ok { color: var(--verde); font-weight: 600; }
+.caixa-ficheiro__estado.erro { color: var(--vermelho); font-weight: 600; }
+.dica { font-size: 12.5px; color: var(--texto-suave); margin: 8px 0 0; }
+.dica.ok { color: var(--verde); font-weight: 600; font-size: 14px; }
+.dica.erro { color: var(--vermelho); font-weight: 600; font-size: 14px; }
+
+/* ---------------------------------------------------- botões */
+.botao {
+  font: inherit;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: #fff;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.botao:hover:not(:disabled) { background: #f0f4f9; border-color: var(--azul-claro); }
+.botao:disabled { opacity: .5; cursor: not-allowed; }
+.botao--primario { background: var(--azul-claro); border-color: var(--azul-claro); color: #fff; }
+.botao--primario:hover:not(:disabled) { background: var(--azul); }
+.botao--destaque { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 600; }
+.botao--destaque:hover:not(:disabled) { background: #175f37; }
+.botao--grande { padding: 13px 26px; font-size: 16px; }
+.acoes { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; }
+
+/* ---------------------------------------------------- barra de progresso */
+.barra-progresso { margin-bottom: 16px; }
+.barra-progresso__texto { font-size: 14px; color: var(--texto-suave); margin-bottom: 6px; }
+.barra-progresso__trilho {
+  height: 12px;
+  background: #e8edf3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-progresso__preenchido {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--azul-claro), var(--verde));
+  transition: width .2s ease;
+}
+
+/* ---------------------------------------------------- contagens */
+.grelha-contagens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.contagem {
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--azul-claro);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fbfcfe;
+}
+.contagem__valor { font-size: 22px; font-weight: 700; color: var(--azul); }
+.contagem__rotulo { font-size: 13px; color: var(--texto-suave); }
+.contagem--verde { border-left-color: var(--verde); }
+.contagem--verde .contagem__valor { color: var(--verde); }
+.contagem--ambar { border-left-color: var(--ambar); }
+.contagem--ambar .contagem__valor { color: var(--ambar); }
+.contagem--vermelho { border-left-color: var(--vermelho); }
+.contagem--vermelho .contagem__valor { color: var(--vermelho); }
+
+/* ---------------------------------------------------- alertas */
+.alertas { margin-bottom: 16px; }
+.alerta {
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  border: 1px solid;
+}
+.alerta--erro { background: var(--vermelho-fundo); border-color: #f2c4c0; color: var(--vermelho); }
+.alerta--aviso { background: var(--ambar-fundo); border-color: #efdcae; color: var(--ambar); }
+.alerta--ok { background: var(--verde-fundo); border-color: #bfe6ce; color: var(--verde); }
+
+/* ---------------------------------------------------- tabelas */
+.tabela-wrapper { overflow: auto; max-height: 480px; border: 1px solid var(--borda); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+thead th {
+  position: sticky; top: 0;
+  background: var(--azul);
+  color: #fff;
+  text-align: left;
+  padding: 9px 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td { padding: 7px 12px; border-bottom: 1px solid #eef2f6; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #eef5fc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------- rodape */
+.rodape {
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borda);
+}
+.rodape__copyright {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------- mapeamento */
+.mapeamento { margin-top: 16px; }
+
+/* Zona das definições: um pouco de ar por baixo do botão "Cruzar". */
+#area-mapeamento { margin-top: 8px; }
+
+/* Linha de botões do mapeamento (Guardar / Exportar / Importar).
+   Tem de ter ESPAÇAMENTO claro em relação ao que vem por cima — sem isso,
+   fica colada ao botão "Confirmar e cruzar" quando as definições ainda
+   não estão visíveis. O tracejado reforça a separação visual. */
+#acoes-mapeamento {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--borda);
+  row-gap: 14px;
+}
+.mapeamento__bloco {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: #fbfcfe;
+}
+.mapeamento__bloco h3 { margin: 0 0 4px; font-size: 14.5px; color: var(--azul); }
+.grelha-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+.campo__rotulo { color: var(--texto-suave); font-weight: 600; }
+.campo__rotulo abbr { color: var(--vermelho); text-decoration: none; }
+.campo select,
+.filtros__campo select,
+.filtros__campo input {
+  font: inherit;
+  padding: 7px 9px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--texto);
+}
+.campo select:focus,
+.filtros__campo select:focus,
+.filtros__campo input:focus {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 1px;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 8px; }
+.check { font-size: 14px; cursor: pointer; }
+.botao--label { display: inline-flex; align-items: center; cursor: pointer; }
+
+/* ---------------------------------------------------- filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  background: #f7fafd;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.filtros__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+.filtros__campo--texto input { min-width: 210px; }
+.filtros__totais {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--texto);
+  padding-bottom: 6px;
+}
+.filtros__totais strong { color: var(--azul); }
+
+/* ---------------------------------------------------- diversos */
+.sub-titulo {
+  font-size: 15px;
+  color: var(--azul);
+  margin: 22px 0 8px;
+}
+.badge {
+  display: inline-block;
+  min-width: 26px;
+  padding: 1px 8px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--azul-claro);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.badge--ambar { background: var(--ambar); }
+.badge--vermelho { background: var(--vermelho); }
+.badge--verde { background: var(--verde); }
+.vazio { padding: 24px; text-align: center; color: var(--texto-suave); }

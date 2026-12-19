@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cruzel — Cruzamento de Clientes e Vendas</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================================================================
+       CABEÇALHO
+       O logo já contém o nome "Cruzel", por isso NÃO repetimos o nome
+       em texto — só o logótipo, a descrição e o selo de privacidade.
+       ================================================================ -->
+  <header class="topo">
+    <h1 class="topo__marca">
+      <img src="logo.png" alt="Cruzel" class="topo__logo"
+           onerror="this.style.display='none'; document.getElementById('topo-nome').hidden = false;">
+      <span class="topo__nome" id="topo-nome" hidden>Cruzel</span>
+    </h1>
+    <p class="topo__subtitulo">Cruze a lista de clientes de um vendedor com as vendas de todos os anos</p>
+    <span class="topo__badge" title="Os ficheiros são processados apenas no seu computador. Nada é enviado para a internet.">
+      🔒 Processamento 100% local
+    </span>
+  </header>
+
+  <main class="conteudo">
+
+    <!-- ==============================================================
+         PASSO 1 — FICHEIROS
+         ============================================================== -->
+    <section class="cartao" id="cartao-ficheiros">
+      <h2><span class="passo">1</span> Carregar ficheiros</h2>
+
+      <div class="linha-ficheiros">
+        <div class="caixa-ficheiro" id="caixa-clientes">
+          <h3>Ficheiro A — Clientes do vendedor</h3>
+          <input type="file" id="input-clientes" accept=".xlsx,.xls,.csv" hidden>
+          <button type="button" class="botao botao--primario" data-alvo="input-clientes">
+            Escolher ficheiro de clientes
+          </button>
+          <p class="caixa-ficheiro__estado" id="estado-clientes">Nenhum ficheiro selecionado.</p>
+        </div>
+
+        <div class="caixa-ficheiro" id="caixa-vendas">
+          <h3>Ficheiro B — Vendas (1 ou mais anos)</h3>
+          <input type="file" id="input-vendas" accept=".xlsx,.xls,.csv" multiple hidden>
+          <button type="button" class="botao botao--primario" data-alvo="input-vendas">
+            Escolher ficheiros de vendas
+          </button>
+          <p class="caixa-ficheiro__estado" id="estado-vendas">Nenhum ficheiro selecionado.</p>
+          <p class="dica">Pode escolher vários de uma vez (ex.: 2024 + 2025 + 2026).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         PASSO 2 — CRUZAR
+         ============================================================== -->
+    <section class="cartao" id="cartao-processar">
+      <h2><span class="passo">2</span> Cruzar informação</h2>
+
+      <div class="barra-progresso" id="barra-progresso" hidden>
+        <div class="barra-progresso__texto" id="texto-progresso">A processar…</div>
+        <div class="barra-progresso__trilho">
+          <div class="barra-progresso__preenchido" id="preenchido"></div>
+        </div>
+      </div>
+
+      <!-- Erros e avisos: fica AQUI (e não no cartão de resultados) para que
+           se vejam mesmo quando o cruzamento ainda não chegou a haver. -->
+      <div id="lista-erros" class="alertas"></div>
+
+      <div class="acoes">
+        <button type="button" class="botao botao--grande botao--destaque" id="botao-cruzar" disabled>
+          Cruzar clientes com vendas
+        </button>
+        <button type="button" class="botao" id="botao-repor" hidden>Recomeçar</button>
+      </div>
+
+      <!-- Mapeamento de colunas: aparece depois de os ficheiros serem analisados -->
+      <div id="area-mapeamento" hidden></div>
+
+      <div class="acoes" id="acoes-mapeamento" hidden>
+        <button type="button" class="botao" id="botao-guardar-mapeamento">💾 Guardar mapeamento</button>
+        <button type="button" class="botao" id="botao-exportar-mapeamento">⬇ Exportar mapeamento (.json)</button>
+        <label class="botao botao--label">⬆ Importar mapeamento
+          <input type="file" id="input-mapeamento" accept=".json,application/json" hidden>
+        </label>
+        <span id="estado-mapeamento" class="dica"></span>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         PASSO 3 — RESULTADO
+         ============================================================== -->
+    <section class="cartao" id="cartao-resultados" hidden>
+      <h2><span class="passo">3</span> Resultado</h2>
+      <div id="resumo-contagens" class="grelha-contagens"></div>
+
+      <!-- Filtros da pré-visualização: por ano, por cliente e pesquisa -->
+      <div class="filtros" id="filtros" hidden>
+        <label class="filtros__campo">
+          <span>Ano</span>
+          <select id="filtro-ano"><option value="">Todos</option></select>
+        </label>
+        <label class="filtros__campo">
+          <span>Cliente</span>
+          <select id="filtro-cliente"><option value="">Todos</option></select>
+        </label>
+        <label class="filtros__campo filtros__campo--texto">
+          <span>Pesquisar</span>
+          <input type="search" id="filtro-texto" placeholder="nome ou código…">
+        </label>
+        <button type="button" class="botao" id="filtro-limpar">Limpar filtros</button>
+        <div class="filtros__totais" id="filtros-totais"></div>
+      </div>
+
+      <div class="tabela-wrapper" id="area-previa"></div>
+
+      <!-- Resumo: UMA COLUNA POR ANO, para ver a evolução de cada cliente -->
+      <h3 class="sub-titulo">Resumo por cliente — evolução por ano (€)</h3>
+      <div class="tabela-wrapper" id="area-resumo"></div>
+    </section>
+
+    <!-- ==============================================================
+         PASSO 4 — RELATÓRIO DE VALIDAÇÃO
+         ============================================================== -->
+    <section class="cartao" id="cartao-validacao" hidden>
+      <h2><span class="passo">4</span> Relatório de validação</h2>
+      <p class="dica">
+        Confirme aqui que nenhum cliente ficou de fora e que os números batem certo
+        antes de exportar o relatório.
+      </p>
+
+      <div id="valid-resumo" class="grelha-contagens"></div>
+      <div id="valid-avisos" class="alertas"></div>
+
+      <div id="valid-semvendas"></div>
+      <div id="valid-duplicados"></div>
+      <div id="valid-semchave"></div>
+      <div id="valid-foralista"></div>
+      <div id="valid-qualidade"></div>
+      <div id="valid-colisoes"></div>
+    </section>
+
+    <!-- ==============================================================
+         PASSO 5 — EXPORTAR
+         ============================================================== -->
+    <section class="cartao" id="cartao-exportar" hidden>
+      <h2><span class="passo">5</span> Exportar relatório</h2>
+      <p class="dica">
+        O ficheiro contém 4 folhas: <strong>Detalhe</strong>,
+        <strong>Resumo por cliente</strong> (uma coluna por ano),
+        <strong>Sem vendas</strong> e <strong>Validação</strong>.
+        Formatação: cabeçalhos com cor, filtros, moeda €, datas dd/mm/aaaa
+        e painel congelado na 1.ª linha.
+      </p>
+      <div class="acoes">
+        <button type="button" class="botao botao--grande botao--destaque" id="botao-exportar">
+          ⬇ Descarregar relatório (.xlsx)
+        </button>
+        <span id="estado-exportacao" class="dica"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Cruzel — aplicação local. Os seus ficheiros nunca são enviados para nenhum servidor.</p>
+    <p class="rodape__copyright" id="rodape-ano">© <span id="ano-atual">2026</span> IterioTech by Jorge Vagarinho. All rights reserved.</p>
+  </footer>
+
+  <!-- Biblioteca de leitura/escrita de Excel (offline) -->
+  <script src="vendor/xlsx.full.min.js"></script>
+
+  <!-- Módulos da aplicação (ordem importa: dependências primeiro) -->
+  <script src="js/normalizacao.js"></script>
+  <script src="js/leitura.js"></script>
+  <script src="js/cruzamento.js"></script>
+  <script src="js/resumo.js"></script>
+  <script src="js/xlsx_escrita.js"></script>
+  <script src="js/validacoes.js"></script>
+  <script src="js/exportacao.js"></script>
+  <script src="js/mapeamento.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
